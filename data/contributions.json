@@ -1,22 +1,22 @@
 {
   "username": "RidaDarrai",
-  "generated_at": "2026-12-17T13:17:19Z",
+  "generated_at": "2026-12-18T12:54:22Z",
   "range": {
     "start": "2025-12-14",
+    "end": "2026-12-18"
+  },
+  "total_contributions": 282,
+  "active_days": 62,
+  "avg_per_active_day": 4.5,
+  "current_streak": {
+    "length": 16,
+    "start": "2026-12-02",
     "end": "2026-12-17"
   },
-  "total_contributions": 266,
-  "active_days": 60,
-  "avg_per_active_day": 4.4,
-  "current_streak": {
-    "length": 2,
-    "start": "2026-12-15",
-    "end": "2026-12-16"
-  },
   "longest_streak": {
-    "length": 13,
-    "start": "2026-11-18",
-    "end": "2026-11-30"
+    "length": 16,
+    "start": "2026-12-02",
+    "end": "2026-12-17"
   },
   "best_day": {
     "date": "2026-10-04",
@@ -73,7 +73,7 @@
     },
     {
       "month": "2026-12",
-      "total": 17
+      "total": 33
     }
   ],
   "days": [
@@ -1894,18 +1894,18 @@
     },
     {
       "date": "2026-12-12",
-      "count": 1,
+      "count": 3,
       "level": 1
     },
     {
       "date": "2026-12-13",
-      "count": 1,
+      "count": 2,
       "level": 1
     },
     {
       "date": "2026-12-14",
-      "count": 0,
-      "level": 0
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-12-15",
@@ -1914,11 +1914,16 @@
     },
     {
       "date": "2026-12-16",
-      "count": 1,
+      "count": 2,
       "level": 1
     },
     {
       "date": "2026-12-17",
+      "count": 9,
+      "level": 2
+    },
+    {
+      "date": "2026-12-18",
       "count": 0,
       "level": 0
     }
