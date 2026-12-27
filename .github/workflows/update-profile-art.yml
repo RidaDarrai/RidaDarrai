@@ -24,7 +24,11 @@ jobs:
   art:
     runs-on: ubuntu-latest
     steps:
+      # dispatch events pin the sha that was HEAD when they fired; always start
+      # from latest main so the auto-commit push can't be rejected as stale
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
