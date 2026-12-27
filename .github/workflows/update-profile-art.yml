@@ -5,10 +5,17 @@ name: Update profile art
 
 "on":
   schedule:
-    - cron: "17 6 * * *"   # ~06:17 UTC every day
+    - cron: "17 6 * * *"   # ~06:17 UTC every day (safety net)
   workflow_dispatch: {}
   push:
     branches: [main]
+  repository_dispatch:
+    types: [profile-refresh]   # fired by notify-profile.yml in the other repos
+
+# queue runs so overlapping triggers (push + dispatch) never race on the auto-commit
+concurrency:
+  group: profile-art
+  cancel-in-progress: false
 
 permissions:
   contents: write
