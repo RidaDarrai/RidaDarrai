@@ -298,25 +298,27 @@ def activity(data):
 # ---- 4 · repo cards -----------------------------------------------------------
 REPO_W, REPO_H = 880 / 3 - 8, 176
 REPOS = [
-    ("chat-application", "A multi-client chat app built with Java sockets and a Swing GUI.", "Java", TECH),
-    ("Brain-Bench", "A 100% client-side platform of cognitive tests with local progress and JSON export.", "TypeScript", STUDIO),
-    ("The-inverted-pendulum", "The classic control-theory problem, simulated and brought to life.", "JavaScript", LEARN),
+    ("traffic-sign-detection", "Two-stage vision pipeline: YOLO detects signs, a CNN recognises the 43 classes.", "Python", TECH),
+    ("voyoger", "Share a reel, get its places on a real map and a walkable day-by-day trip.", "TypeScript", STUDIO),
+    ("ambulance-fleet-simulator", "Live ambulance dispatch for Casablanca across patient, crew and dispatcher apps.", "Dart", LEARN),
 ]
 REPO_PATHS = {
-    "chat-application": "chat-application-with-socket-programming-with-java-and-swing-gui",
-    "Brain-Bench": "Brain-Bench",
-    "The-inverted-pendulum": "The-inverted-pendulum",
+    "traffic-sign-detection": "Intelligent-traffic-sign-detection-a-recognition-system.",
+    "voyoger": "voyoger",
+    "ambulance-fleet-simulator": "ambulance-fleet-simulator",
 }
 
 
 def repo_card(i, name, desc, lang, color, stars):
     delay = 4.6 + i * 0.12
-    meta = f"{lang}  ·  ★ {stars}" if stars else f"{lang}  ·  live"
+    meta = f"{lang}  ·  ★ {stars}" if stars is not None else f"{lang}  ·  live"
+    # long repo names shrink to stay inside the card (21 chars fit at 18px)
+    name_size = 18 if len(name) <= 21 else max(14, int(18 * 21 / len(name)))
     body = f"""
 <rect width="{REPO_W}" height="{REPO_H}" rx="14" fill="{PAPER}"/>
 <g class="r" {d(delay)}>
   <rect x="24" y="30" width="8" height="8" rx="2" fill="{color}"/>
-  <text x="40" y="39" font-family="{SANS}" font-weight="600" font-size="18" fill="{INK}">{escape(name)}</text>
+  <text x="40" y="39" font-family="{SANS}" font-weight="600" font-size="{name_size}" fill="{INK}">{escape(name)}</text>
   {text_lines(24, 72, wrap(desc, 34), 21, f'font-family="{SANS}" font-size="14" fill="{INK_SOFT}"')}
   <text x="24" y="{REPO_H - 24}" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(meta)}</text>
 </g>
